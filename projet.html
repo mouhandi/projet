@@ -1,0 +1,2850 @@
+TYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projet National - Révolution des Places Publiques du Sénégal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            overflow-x: hidden;
+            background: #ffffff;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #4a7c59 0%, #6ba877 100%);
+            border-radius: 6px;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, #2c5530 0%, #4a7c59 100%);
+        }
+
+        /* Advanced CSS Variables */
+        :root {
+            --primary-gradient: linear-gradient(135deg, #2c5530 0%, #4a7c59 50%, #6ba877 100%);
+            --secondary-gradient: linear-gradient(135deg, #ff6b35 0%, #e55a2b 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --shadow-light: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-heavy: 0 20px 40px rgba(0, 0, 0, 0.1);
+            --blur-effect: blur(20px);
+            --transition-smooth: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 20px;
+        }
+
+        /* Header with Glassmorphism */
+        .header {
+            background: rgba(44, 85, 48, 0.85);
+            backdrop-filter: var(--blur-effect);
+            -webkit-backdrop-filter: var(--blur-effect);
+            border-bottom: 1px solid var(--glass-border);
+            color: white;
+            padding: 1.5rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition-smooth);
+        }
+
+        .header.scrolled {
+            background: rgba(44, 85, 48, 0.95);
+            padding: 1rem 0;
+            box-shadow: var(--shadow-light);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.02em;
+            animation: logoFloat 3s ease-in-out infinite;
+        }
+
+        .logo-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+            animation: flagWave 2s ease-in-out infinite;
+        }
+
+        @keyframes logoFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-3px); }
+        }
+
+        @keyframes flagWave {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.05); }
+            75% { transform: scale(1.05); }
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 0.5rem;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: var(--transition-smooth);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            position: relative;
+            overflow: hidden;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .nav-links a:hover::before {
+            left: 100%;
+        }
+
+        .nav-links a:hover {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        /* Hero Section with Advanced Visual Effects */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 80px;
+            position: relative;
+            background: var(--primary-gradient);
+            overflow: hidden;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.6;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 70%, rgba(255,255,255,0.08) 0%, transparent 50%),
+                radial-gradient(circle at 60% 30%, rgba(255,255,255,0.12) 0%, transparent 50%);
+            animation: backgroundDrift 25s ease-in-out infinite;
+        }
+
+        @keyframes backgroundDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(-10px, -15px) scale(1.02); }
+            50% { transform: translate(15px, -10px) scale(0.98); }
+            75% { transform: translate(-5px, 10px) scale(1.01); }
+        }
+
+        .geometric-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: shapeFloat 20s linear infinite;
+        }
+
+        .shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 120px;
+            height: 120px;
+            background: rgba(255, 255, 255, 0.08);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation-delay: 5s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            width: 100px;
+            height: 100px;
+            background: rgba(255, 255, 255, 0.12);
+            animation-delay: 10s;
+        }
+
+        @keyframes shapeFloat {
+            0% { transform: translateY(0); opacity: 0; }
+            10% { opacity: 0.1; }
+            90% { opacity: 0.1; }
+            100% { transform: translateY(-150vh); opacity: 0; }
+        }
+
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            font-size: 3rem;
+            opacity: 0.15;
+            animation: floatAnimation 25s linear infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        .floating-element:nth-child(1) {
+            top: 15%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 25%;
+            right: 10%;
+            animation-delay: 8s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 35%;
+            left: 15%;
+            animation-delay: 16s;
+        }
+
+        .floating-element:nth-child(4) {
+            bottom: 25%;
+            right: 20%;
+            animation-delay: 24s;
+        }
+
+        @keyframes floatAnimation {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            5% { opacity: 0.15; }
+            95% { opacity: 0.15; }
+            100% { transform: translateY(-120vh) scale(1.2); opacity: 0; }
+        }
+
+        .hero-content {
+            max-width: 1100px;
+            z-index: 2;
+            position: relative;
+            padding: 0 2rem;
+        }
+
+        .hero-content h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            animation: textReveal 1.2s ease 0.5s both;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content .subtitle {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: textReveal 1.2s ease 0.8s both;
+            opacity: 0.95;
+            letter-spacing: 0.02em;
+        }
+
+        .hero-content .description {
+            font-size: 1.3rem;
+            font-weight: 400;
+            margin-bottom: 3rem;
+            animation: textReveal 1.2s ease 1.1s both;
+            line-height: 1.7;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        @keyframes textReveal {
+            from {
+                opacity: 0;
+                transform: translateY(60px) scale(0.9);
+                filter: blur(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+                filter: blur(0);
+            }
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: textReveal 1.2s ease 1.4s both;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1.5rem 3rem;
+            text-decoration: none;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-primary {
+            background: var(--secondary-gradient);
+            color: white;
+            box-shadow: 0 15px 35px rgba(255, 107, 53, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .cta-secondary {
+            background: var(--glass-bg);
+            color: white;
+            border: 2px solid var(--glass-border);
+            box-shadow: var(--shadow-light);
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .cta-button:hover::before {
+            left: 100%;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .cta-primary:hover {
+            background: linear-gradient(45deg, #e55a2b, #d4501f);
+        }
+
+        .cta-secondary:hover {
+            background: rgba(255,255,255,0.25);
+            border-color: rgba(255,255,255,0.4);
+        }
+
+        /* Stats Section with Modern Cards */
+        .stats-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .stats-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path fill="%23ffffff" d="M0,60 Q300,0 600,60 T1200,60 V0 H0 Z"/></svg>') no-repeat center top;
+            background-size: cover;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #1a202c;
+            margin-bottom: 1rem;
+            position: relative;
+            letter-spacing: -0.02em;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 5px;
+            background: var(--secondary-gradient);
+            border-radius: 3px;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #4a5568;
+            margin-bottom: 5rem;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem 2.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: 
+                0 20px 40px rgba(0,0,0,0.08),
+                0 0 0 1px rgba(255,255,255,0.5);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border-top: 4px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+
+        .stat-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(74, 124, 89, 0.03) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .stat-card:hover::after {
+            transform: scale(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 
+                0 35px 70px rgba(0,0,0,0.15),
+                0 0 0 1px rgba(255,255,255,0.8);
+        }
+
+        .stat-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            animation: iconFloat 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #2d5530;
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            font-size: 1.2rem;
+            color: #4a5568;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        /* Enhanced Problem Section */
+        .problem-section {
+            background: linear-gradient(135deg, #fff5f5 0%, #fed7d7 20%, #ffe8e8 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .problem-visual {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            margin-bottom: 5rem;
+        }
+
+        .problem-illustration {
+            position: relative;
+            height: 450px;
+            background: var(--secondary-gradient);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .problem-illustration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255,255,255,0.2) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255,255,255,0.15) 0%, transparent 50%);
+            animation: illustrationPulse 4s ease-in-out infinite;
+        }
+
+        @keyframes illustrationPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+
+        .problem-content h3 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+        }
+
+        .problem-content p {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+        }
+
+        .problem-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            text-align: center;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--secondary-gradient);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+        }
+
+        .problem-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            filter: grayscale(20%) drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+            animation: problemIconFloat 4s ease-in-out infinite;
+        }
+
+        @keyframes problemIconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        .problem-card h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1.5rem;
+        }
+
+        .problem-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        /* Premium Solution Section */
+        .solution-section {
+            background: linear-gradient(135deg, #f0fff4 0%, #e8f5e8 50%, #dcfce7 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .solution-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 5rem;
+        }
+
+        .solution-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+            transition: var(--transition-smooth);
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .solution-card:hover {
+            transform: translateY(-20px) scale(1.02);
+            box-shadow: 0 40px 80px rgba(0,0,0,0.15);
+        }
+
+        .solution-image {
+            height: 280px;
+            background: var(--primary-gradient);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            overflow: hidden;
+        }
+
+        .solution-image::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.15) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            animation: solutionRotate 15s linear infinite;
+        }
+
+        @keyframes solutionRotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .solution-content {
+            padding: 3rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .solution-content h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a202c;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .solution-content p {
+            color: #4a5568;
+            line-height: 1.7;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+        }
+
+        .solution-features {
+            list-style: none;
+            padding: 0;
+        }
+
+        .solution-features li {
+            padding: 0.75rem 0;
+            color: #2d3748;
+            position: relative;
+            padding-left: 2.5rem;
+            transition: var(--transition-smooth);
+            border-radius: 8px;
+        }
+
+        .solution-features li:hover {
+            background: rgba(74, 124, 89, 0.05);
+            padding-left: 3rem;
+        }
+
+        .solution-features li::before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            color: #4a7c59;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Vision Section with Interactive Map */
+        .vision-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f7fafc 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .senegal-map {
+            background: linear-gradient(135deg, #e2e8f0, #cbd5e0);
+            border-radius: var(--border-radius);
+            padding: 5rem;
+            margin: 4rem 0;
+            position: relative;
+            min-height: 500px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            box-shadow: var(--shadow-heavy);
+        }
+
+        .map-illustration {
+            width: 100%;
+            max-width: 700px;
+            height: 450px;
+            background: var(--primary-gradient);
+            border-radius: var(--border-radius);
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            font-weight: 900;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        .map-illustration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 30%, rgba(255,255,255,0.2) 0%, transparent 40%),
+                radial-gradient(circle at 80% 70%, rgba(255,255,255,0.15) 0%, transparent 40%),
+                radial-gradient(circle at 60% 20%, rgba(255,255,255,0.1) 0%, transparent 30%);
+            animation: mapPulse 6s ease-in-out infinite;
+        }
+
+        @keyframes mapPulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.01); }
+        }
+
+        .cities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+
+        .city-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            text-align: center;
+            transition: var(--transition-smooth);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .city-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--primary-gradient);
+        }
+
+        .city-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .city-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            animation: cityIconFloat 5s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        @keyframes cityIconFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .city-card h4 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+
+        .city-card p {
+            color: #4a5568;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Enhanced Impact Section */
+        .impact-section {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 6rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.05) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.03) 0%, transparent 50%);
+            animation: impactDrift 30s linear infinite;
+        }
+
+        @keyframes impactDrift {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-100px, -100px); }
+        }
+
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .impact-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            padding: 3.5rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .impact-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: all 0.6s;
+            opacity: 0;
+        }
+
+        .impact-card:hover::before {
+            opacity: 1;
+            transform: translate(100%, 100%);
+        }
+
+        .impact-card:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+        }
+
+        .impact-icon {
+            font-size: 4.5rem;
+            margin-bottom: 2rem;
+            animation: impactIconGlow 4s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.2));
+        }
+
+        @keyframes impactIconGlow {
+            0%, 100% { 
+                text-shadow: 0 0 20px rgba(255,255,255,0.3);
+                transform: scale(1);
+            }
+            50% { 
+                text-shadow: 0 0 40px rgba(255,255,255,0.6);
+                transform: scale(1.05);
+            }
+        }
+
+        .impact-card h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+        }
+
+        .impact-card p {
+            line-height: 1.7;
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        /* Premium Protected Section */
+        .protected-section {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 6rem 0;
+            position: relative;
+        }
+
+        .access-container {
+            max-width: 700px;
+            margin: 3rem auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 4rem;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-heavy);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        .access-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: var(--primary-gradient);
+            background-size: 200% 100%;
+            animation: securityBar 4s ease-in-out infinite;
+        }
+
+        @keyframes securityBar {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .security-icon {
+            font-size: 5rem;
+            color: #4a7c59;
+            margin-bottom: 2rem;
+            animation: securityPulse 3s ease-in-out infinite;
+            filter: drop-shadow(0 4px 8px rgba(0,0,0,0.1));
+        }
+
+        @keyframes securityPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .form-group {
+            margin-bottom: 2.5rem;
+            text-align: left;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.75rem;
+            color: #1a202c;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: var(--transition-smooth);
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #4a7c59;
+            background: white;
+            box-shadow: 0 0 0 4px rgba(74, 124, 89, 0.1);
+            transform: translateY(-3px);
+        }
+
+        .access-button {
+            width: 100%;
+            background: var(--primary-gradient);
+            color: white;
+            padding: 1.5rem;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(74, 124, 89, 0.3);
+        }
+
+        .access-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.6s;
+        }
+
+        .access-button:hover::before {
+            left: 100%;
+        }
+
+        .access-button:hover {
+            background: linear-gradient(45deg, #2c5530, #4a7c59);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(74, 124, 89, 0.4);
+        }
+
+        .message {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: 15px;
+            font-weight: 600;
+            animation: messageSlide 0.4s ease;
+        }
+
+        @keyframes messageSlide {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .error-message {
+            color: #e53e3e;
+            background: rgba(254, 178, 178, 0.2);
+            border: 2px solid #fc8181;
+            backdrop-filter: blur(10px);
+        }
+
+        .success-message {
+            color: #38a169;
+            background: rgba(154, 230, 180, 0.2);
+            border: 2px solid #68d391;
+            backdrop-filter: blur(10px);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Protected Content with Expert Analysis */
+        .protected-content {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            padding: 4rem;
+            margin-top: 3rem;
+            box-shadow: var(--shadow-heavy);
+            animation: contentReveal 1.2s ease;
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+
+        @keyframes contentReveal {
+            from { opacity: 0; transform: translateY(50px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .detail-section {
+            margin-bottom: 5rem;
+            padding: 3rem;
+            background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+            border-radius: var(--border-radius);
+            border-left: 6px solid #4a7c59;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .detail-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(74, 124, 89, 0.03));
+        }
+
+        .detail-section h4 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: #1a202c;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2.5rem;
+            margin-top: 2.5rem;
+        }
+
+        .detail-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+            transition: var(--transition-smooth);
+            border-top: 4px solid #4a7c59;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .detail-card::before {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: radial-gradient(circle, rgba(74, 124, 89, 0.05) 0%, transparent 70%);
+            transform: scale(0);
+            transition: transform 0.6s ease;
+        }
+
+        .detail-card:hover::before {
+            transform: scale(1);
+        }
+
+        .detail-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.12);
+        }
+
+        .detail-card h4 {
+            color: #1a202c;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .detail-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .detail-card li {
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(226, 232, 240, 0.6);
+            position: relative;
+            padding-left: 2.5rem;
+            transition: var(--transition-smooth);
+            color: #4a5568;
+            font-weight: 500;
+        }
+
+        .detail-card li:hover {
+            background: rgba(74, 124, 89, 0.03);
+            padding-left: 3rem;
+            border-radius: 8px;
+        }
+
+        .detail-card li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #4a7c59;
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* Expert Analysis Sections */
+        .swot-analysis {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .swot-card {
+            padding: 2rem;
+            border-radius: 15px;
+            position: relative;
+            backdrop-filter: blur(10px);
+        }
+
+        .strengths { background: rgba(56, 161, 105, 0.1); border-left: 5px solid #38a169; }
+        .weaknesses { background: rgba(229, 62, 62, 0.1); border-left: 5px solid #e53e3e; }
+        .opportunities { background: rgba(49, 130, 206, 0.1); border-left: 5px solid #3182ce; }
+        .threats { background: rgba(237, 137, 54, 0.1); border-left: 5px solid #ed8936; }
+
+        .risk-matrix {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .risk-item {
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .risk-low { background: rgba(56, 161, 105, 0.15); }
+        .risk-medium { background: rgba(237, 137, 54, 0.15); }
+        .risk-high { background: rgba(229, 62, 62, 0.15); }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 3rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-gradient);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin: 2rem 0;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 0 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .timeline-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Enhanced Footer */
+        .footer {
+            background: linear-gradient(135deg, #1a202c, #2d3748);
+            color: white;
+            text-align: center;
+            padding: 5rem 0 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.02) 0%, transparent 50%);
+            animation: footerStars 60s linear infinite;
+        }
+
+        @keyframes footerStars {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-200px, -200px); }
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer h3 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            animation: footerFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes footerFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .solution-showcase {
+                grid-template-columns: 1fr;
+            }
+            
+            .problem-visual {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .swot-analysis {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                flex-direction: row !important;
+            }
+            
+            .timeline-content {
+                margin-left: 4rem;
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero-content h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-content .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .hero-content .description {
+                font-size: 1.1rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .risk-matrix {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .animate-on-scroll.animated {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utility classes */
+        .text-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .glassmorphism {
+            background: var(--glass-bg);
+            backdrop-filter: var(--blur-effect);
+            border: 1px solid var(--glass-border);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <nav class="nav">
+            <div class="logo">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 800'%3E%3Cdefs%3E%3Cstyle%3E.cls-1%7Bfill:%23228B22;%7D.cls-2%7Bfill:%23FFA500;%7D.cls-3%7Bfill:%23DC143C;%7D.cls-4%7Bfill:%23fff;%7D%3C/style%3E%3C/defs%3E%3Ccircle class='cls-4' cx='400' cy='400' r='350'/%3E%3Ccircle class='cls-1' cx='400' cy='400' r='350' fill='none' stroke='%23228B22' stroke-width='20'/%3E%3Cpath class='cls-1' d='M300,200 Q350,150 400,200 Q450,150 500,200 Q480,250 450,280 Q430,300 400,320 Q370,300 350,280 Q320,250 300,200 Z'/%3E%3Crect class='cls-3' x='390' y='320' width='20' height='80'/%3E%3Cellipse class='cls-1' cx='400' cy='420' rx='80' ry='20'/%3E%3Crect class='cls-2' x='250' y='450' width='60' height='30' rx='5'/%3E%3Ccircle class='cls-3' cx='270' cy='435' r='15'/%3E%3Cpath class='cls-2' d='M500,300 Q520,280 540,300 Q560,320 540,340 Q520,360 500,340 Q480,320 500,300 Z'/%3E%3Cpath class='cls-3' d='M550,400 Q580,380 610,400 Q620,420 600,440 Q580,450 560,440 Q540,430 550,420 Q545,410 550,400 Z'/%3E%3Cpath class='cls-2' d='M250,500 L300,520 L350,500 L380,540 L350,580 L300,600 L250,580 L220,540 Z'/%3E%3C/svg%3E" alt="Urban Vision Logo" class="logo-image">
+                Révolution Sénégal
+            </div>
+            <ul class="nav-links">
+                <li><a href="#accueil">Accueil</a></li>
+                <li><a href="#impact">Impact</a></li>
+                <li><a href="#problematique">Défis</a></li>
+                <li><a href="#solution">Solutions</a></li>
+                <li><a href="#vision">Vision 2030</a></li>
+                <li><a href="#etude-complete">Analyse Experte</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero">
+        <div class="hero-background"></div>
+        <div class="geometric-shapes">
+            <div class="shape"></div>
+            <div class="shape"></div>
+            <div class="shape"></div>
+        </div>
+        <div class="floating-elements">
+            <div class="floating-element">🌳</div>
+            <div class="floating-element">☕</div>
+            <div class="floating-element">🏛️</div>
+            <div class="floating-element">🤝</div>
+        </div>
+        <div class="hero-content">
+            <h1>Révolution des Places Publiques</h1>
+            <p class="subtitle">Projet National de Transformation Urbaine</p>
+            <p class="description">
+                Transformer chaque place publique abandonnée du Sénégal en espace de vie dynamique 
+                avec détente moderne et cafétéria communautaire - Un modèle révolutionnaire reproductible nationalement
+            </p>
+            <div class="hero-buttons">
+                <a href="#impact" class="cta-button cta-primary">
+                    <span>📊</span> Impact National
+                </a>
+                <a href="#etude-complete" class="cta-button cta-secondary">
+                    <span>🔬</span> Analyse Experte
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section id="impact" class="stats-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Impact National Transformateur</h2>
+            <p class="section-subtitle animate-on-scroll">
+                Des indicateurs de performance qui démontrent l'ampleur révolutionnaire du projet
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">🏛️</div>
+                    <div class="stat-number" data-target="200">0</div>
+                    <div class="stat-label">Places Publiques Transformées</div>
+                </div>
+                
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-number" data-target="15000">0</div>
+                    <div class="stat-label">Emplois Directs Créés</div>
+                </div>
+                
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">🌳</div>
+                    <div class="stat-number" data-target="50">0</div>
+                    <div class="stat-label">Hectares d'Espaces Verts</div>
+                </div>
+                
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">💰</div>
+                    <div class="stat-number" data-target="25">0</div>
+                    <div class="stat-label">Milliards FCFA d'Impact</div>
+                </div>
+                
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">🏘️</div>
+                    <div class="stat-number" data-target="14">0</div>
+                    <div class="stat-label">Régions Couvertes</div>
+                </div>
+                
+                <div class="stat-card animate-on-scroll">
+                    <div class="stat-icon">♻️</div>
+                    <div class="stat-number" data-target="80">0</div>
+                    <div class="stat-label">% Réduction Déchets</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problematique" class="problem-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Le Paradoxe des Places Publiques Sénégalaises</h2>
+            <p class="section-subtitle animate-on-scroll">
+                Diagnostic approfondi d'une problématique nationale : pourquoi nos espaces publics sont-ils devenus des zones abandonnées ?
+            </p>
+            
+            <div class="problem-visual">
+                <div class="problem-illustration animate-on-scroll">
+                    <h3 style="color: white; text-align: center; z-index: 2; position: relative; font-size: 3rem; font-weight: 900;">
+                        😞<br>Espaces Délaissés<br><span style="font-size: 1.5rem;">Cycle de Dégradation</span>
+                    </h3>
+                </div>
+                
+                <div class="problem-content animate-on-scroll">
+                    <h3>Un Diagnostic National Alarmant</h3>
+                    <p>
+                        De Dakar à Ziguinchor, de Saint-Louis à Kolda, le même constat dramatique : 
+                        nos places publiques et parcs urbains sont progressivement abandonnés par les populations.
+                    </p>
+                    <p>
+                        Cette situation paradoxale frappe un pays où la vie communautaire et le partage 
+                        sont au cœur de notre identité culturelle. <strong>Il est impératif d'inverser cette tendance destructrice.</strong>
+                    </p>
+                </div>
+            </div>
+            
+            <div class="problem-grid">
+                <div class="problem-card animate-on-scroll">
+                    <div class="problem-icon">😴</div>
+                    <h3>Absence Totale d'Animation</h3>
+                    <p>
+                        Aucune activité attractive, aucun service utile à la communauté. 
+                        Les citoyens n'ont aucune motivation pour fréquenter ces espaces vides, ternes et sans âme.
+                    </p>
+                </div>
+                
+                <div class="problem-card animate-on-scroll">
+                    <div class="problem-icon">🚨</div>
+                    <h3>Insécurité Grandissante</h3>
+                    <p>
+                        Éclairage public défaillant, surveillance inexistante, présence policière absente. 
+                        Ces lieux deviennent des zones d'insécurité notoire, particulièrement dangereuses la nuit.
+                    </p>
+                </div>
+                
+                <div class="problem-card animate-on-scroll">
+                    <div class="problem-icon">🗑️</div>
+                    <h3>Dégradation Environnementale</h3>
+                    <p>
+                        Mobilier urbain vandalisé, accumulation massive de déchets, végétation totalement négligée. 
+                        L'image dégradée repousse définitivement les potentiels usagers.
+                    </p>
+                </div>
+                
+                <div class="problem-card animate-on-scroll">
+                    <div class="problem-icon">💸</div>
+                    <h3>Modèle Économique Inexistant</h3>
+                    <p>
+                        Aucune source de revenus pour assurer l'entretien et les animations. 
+                        Dépendance totale aux budgets municipaux chroniquement insuffisants et irréguliers.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="solution-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Notre Solution Révolutionnaire</h2>
+            <p class="section-subtitle animate-on-scroll">
+                Un modèle hybride innovant qui transforme l'espace public en écosystème durable et prospère
+            </p>
+            
+            <div class="solution-showcase">
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        🌳
+                    </div>
+                    <div class="solution-content">
+                        <h3>Espaces de Détente Ultra-Modernes</h3>
+                        <p>
+                            Transformation complète avec mobilier contemporain haute qualité, 
+                            système d'éclairage LED solaire intelligent, jardins paysagers thématiques 
+                            et zones d'activités multigénérationnelles.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Mobilier ergonomique anti-vandalisme certifié</li>
+                            <li>Jardins botaniques avec espèces endémiques</li>
+                            <li>Aires de jeux sécurisées normes internationales</li>
+                            <li>Espaces de lecture et coworking extérieur</li>
+                            <li>Éclairage artistique programmable et interactif</li>
+                            <li>Bornes wifi gratuit et stations de recharge</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        ☕
+                    </div>
+                    <div class="solution-content">
+                        <h3>Cafétéria Communautaire Premium</h3>
+                        <p>
+                            Hub central de services proposant une gamme complète de boissons locales, 
+                            snacks artisanaux et produits du terroir. Générateur de revenus durables 
+                            et d'animation permanente de qualité.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Carte de boissons 100% sénégalaises premium</li>
+                            <li>Snacks et produits artisanaux certifiés bio</li>
+                            <li>Terrasse climatisée avec design contemporain</li>
+                            <li>Espaces de coworking avec connexion haut débit</li>
+                            <li>Service de restauration rapide locale</li>
+                            <li>Boutique de produits du terroir</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        🎭
+                    </div>
+                    <div class="solution-content">
+                        <h3>Programmation Culturelle Continue</h3>
+                        <p>
+                            Calendrier d'événements réguliers valorisant la richesse culturelle sénégalaise 
+                            et créant du lien social intergénérationnel fort. Animation 365 jours par an.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Concerts de musique traditionnelle et moderne</li>
+                            <li>Ateliers d'artisanat et formation gratuits</li>
+                            <li>Marchés hebdomadaires de producteurs locaux</li>
+                            <li>Soirées débats et conférences citoyennes</li>
+                            <li>Festivals communautaires mensuels</li>
+                            <li>Expositions d'art contemporain sénégalais</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        💼
+                    </div>
+                    <div class="solution-content">
+                        <h3>Machine à Créer des Emplois</h3>
+                        <p>
+                            Chaque site génère 15 à 35 emplois directs qualifiés et stimule massivement 
+                            l'économie locale par un réseau dense d'achats locaux et de partenariats stratégiques.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Gestionnaires et coordinateurs de site</li>
+                            <li>Équipe de restauration et service client</li>
+                            <li>Agents d'entretien et jardiniers spécialisés</li>
+                            <li>Animateurs culturels et éducateurs</li>
+                            <li>Réseau de fournisseurs et artisans partenaires</li>
+                            <li>Sécurité privée et surveillance 24h/24</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        ♻️
+                    </div>
+                    <div class="solution-content">
+                        <h3>Révolution Environnementale</h3>
+                        <p>
+                            Programme éducatif permanent pour la transformation des mentalités 
+                            sur la propreté urbaine, le tri des déchets et la protection environnementale.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Système de tri sélectif intelligent connecté</li>
+                            <li>Ateliers de sensibilisation hebdomadaires</li>
+                            <li>Station de compostage automatisée</li>
+                            <li>Campagnes de propreté citoyenne massives</li>
+                            <li>Jardins pédagogiques écologiques interactifs</li>
+                            <li>Application mobile de sensibilisation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="solution-card animate-on-scroll">
+                    <div class="solution-image">
+                        🤝
+                    </div>
+                    <div class="solution-content">
+                        <h3>Communion Sociale Totale</h3>
+                        <p>
+                            Architecture d'espaces spécialement conçue pour rassembler toutes les générations 
+                            et renforcer massivement la cohésion sociale des quartiers et communautés.
+                        </p>
+                        <ul class="solution-features">
+                            <li>Zones de rencontre multigénérationnelles</li>
+                            <li>Activités familiales programmées quotidiennement</li>
+                            <li>Espaces de dialogue et médiation communautaire</li>
+                            <li>Célébrations régulières des traditions locales</li>
+                            <li>Plateformes d'échanges de savoirs et compétences</li>
+                            <li>Conseil de gestion participative citoyenne</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision Section -->
+    <section id="vision" class="vision-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Vision Nationale 2030</h2>
+            <p class="section-subtitle animate-on-scroll">
+                Construction d'un réseau national intégré d'espaces publics vivants couvrant l'intégralité du territoire sénégalais
+            </p>
+            
+            <div class="senegal-map animate-on-scroll">
+                <div class="map-illustration">
+                    🗺️ SÉNÉGAL 2030<br>
+                    <span style="font-size: 2rem;">TRANSFORMATION TOTALE</span>
+                </div>
+            </div>
+            
+            <div class="cities-grid">
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🏛️</div>
+                    <h4>Capitales Régionales</h4>
+                    <p><strong>Dakar, Thiès, Saint-Louis, Ziguinchor, Kaolack, Tambacounda</strong></p>
+                    <p>Sites phares avec équipements ultra-modernes et programmation culturelle internationale de premier plan</p>
+                </div>
+                
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🌆</div>
+                    <h4>Zones Périurbaines Dynamiques</h4>
+                    <p><strong>Keur Massar, Rufisque, Mbour, Thiès Nord, Diamniadio</strong></p>
+                    <p>Espaces spécialement adaptés aux populations jeunes en croissance démographique rapide et besoins spécifiques</p>
+                </div>
+                
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🏘️</div>
+                    <h4>Petites Communes Rurales</h4>
+                    <p><strong>Centres-villes, Places de marchés, Espaces communautaires</strong></p>
+                    <p>Modèles simplifiés mais entièrement fonctionnels, parfaitement adaptés aux budgets et contextes locaux</p>
+                </div>
+                
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🌾</div>
+                    <h4>Zones Rurales Profondes</h4>
+                    <p><strong>Centres communautaires, Marchés hebdomadaires, Points de rassemblement</strong></p>
+                    <p>Espaces multifonctionnels servant de catalyseurs de développement et points de convergence sociale</p>
+                </div>
+                
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🎓</div>
+                    <h4>Espaces Éducatifs Intégrés</h4>
+                    <p><strong>Universités, Grandes écoles, Centres de formation professionnelle</strong></p>
+                    <p>Intégration systématique dans les établissements d'enseignement pour formation aux valeurs civiques</p>
+                </div>
+                
+                <div class="city-card animate-on-scroll">
+                    <div class="city-icon">🏖️</div>
+                    <h4>Zones Touristiques Premium</h4>
+                    <p><strong>Saly, Cap Skirring, Île de Gorée, Lac Rose</strong></p>
+                    <p>Vitrines mondiales du savoir-faire et de l'hospitalité sénégalaise pour les visiteurs internationaux</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Impact Section -->
+    <section class="impact-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Transformation Sociétale Profonde</h2>
+            <p class="section-subtitle animate-on-scroll">
+                L'impact révolutionnaire et mesurable sur l'ensemble de la société sénégalaise
+            </p>
+            
+            <div class="impact-grid">
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">🏙️</div>
+                    <h3>Redynamisation Urbaine Totale</h3>
+                    <p>
+                        Fin définitive de la désertification des espaces publics. Création d'une nouvelle attractivité 
+                        territoriale massive et valorisation immobilière significative des zones environnantes.
+                    </p>
+                </div>
+                
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">👥</div>
+                    <h3>Cohésion Sociale Maximale</h3>
+                    <p>
+                        Création d'espaces de rencontre authentiques et permanents, dialogue intergénérationnel 
+                        systématique, réduction drastique des tensions et promotion active du vivre-ensemble.
+                    </p>
+                </div>
+                
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">💰</div>
+                    <h3>Explosion Économique Locale</h3>
+                    <p>
+                        15 000 emplois directs de qualité créés, stimulation massive des circuits courts économiques, 
+                        valorisation systématique de l'artisanat et développement accéléré des compétences.
+                    </p>
+                </div>
+                
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">🛡️</div>
+                    <h3>Sécurité et Propreté Garanties</h3>
+                    <p>
+                        Présence humaine continue qualifiée, surveillance naturelle par l'activité intense, 
+                        amélioration drastique de l'hygiène urbaine et réduction mesurable de la criminalité.
+                    </p>
+                </div>
+                
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">🇸🇳</div>
+                    <h3>Fierté Patriotique Renforcée</h3>
+                    <p>
+                        Réappropriation citoyenne massive de l'espace public, renforcement de l'identité locale 
+                        et promotion internationale des valeurs et de l'excellence sénégalaises.
+                    </p>
+                </div>
+                
+                <div class="impact-card animate-on-scroll">
+                    <div class="impact-icon">🌱</div>
+                    <h3>Durabilité Environnementale</h3>
+                    <p>
+                        Modèle 100% auto-financé et pérenne, gestion participative citoyenne active, respect total 
+                        de l'environnement et sensibilisation écologique permanente et mesurable.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Protected Section -->
+    <section id="etude-complete" class="protected-section">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Analyse Technique d'Expert</h2>
+            <p class="section-subtitle animate-on-scroll">
+                Accès strictement réservé aux investisseurs agréés, décideurs politiques habilités 
+                et porteurs de projets certifiés par les autorités compétentes
+            </p>
+            
+            <div class="access-container" id="accessContainer">
+                <div class="security-icon">🔐</div>
+                <h3 style="color: #1a202c; margin-bottom: 1rem; font-size: 2rem;">Espace Ultra-Sécurisé - Classification Confidentiel</h3>
+                <p style="color: #4a5568; margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.6;">
+                    Cette section contient l'analyse économique experte complète, les études de faisabilité régionales détaillées, 
+                    les plans d'implémentation techniques opérationnels et les stratégies de partenariat institutionnel de niveau national.
+                </p>
+                
+                <div class="access-form">
+                    <div class="form-group">
+                        <label for="accessCode">🔑 Code d'Autorisation Sécurisé :</label>
+                        <input type="password" id="accessCode" placeholder="Entrez votre code d'accès niveau expert">
+                    </div>
+                    <button class="access-button" onclick="checkAccess()">
+                        <span id="buttonText">Accéder à l'Analyse Experte Complète</span>
+                        <span id="loadingSpinner" class="loading hidden"></span>
+                    </button>
+                    <div id="errorMessage" class="message error-message hidden">
+                        ❌ Code d'autorisation incorrect. Accès strictement refusé. Veuillez vérifier vos accréditations de sécurité.
+                    </div>
+                    <div id="successMessage" class="message success-message hidden">
+                        ✅ Authentification experte validée. Déchiffrement et chargement de l'analyse complète en cours...
+                    </div>
+                </div>
+            </div>
+            
+            <div id="protectedContent" class="hidden">
+                <div class="protected-content">
+                    <h3 style="color: #1a202c; margin-bottom: 3rem; font-size: 2.8rem; text-align: center; font-weight: 900;">
+                        📊 ANALYSE EXPERTE COMPLÈTE - PROJET NATIONAL DE REVITALISATION
+                    </h3>
+                    
+                    <!-- Executive Summary -->
+                    <div class="detail-section">
+                        <h4>📋 Résumé Exécutif - Synthèse Stratégique</h4>
+                        <div style="background: rgba(74, 124, 89, 0.05); padding: 2rem; border-radius: 15px; margin-bottom: 2rem;">
+                            <p style="font-size: 1.2rem; line-height: 1.8; color: #2d3748; margin-bottom: 1rem;">
+                                <strong>Objectif Stratégique :</strong> Transformation révolutionnaire de 200 places publiques sénégalaises 
+                                en espaces économiquement viables et socialement dynamiques sur une période de 10 ans.
+                            </p>
+                            <p style="font-size: 1.2rem; line-height: 1.8; color: #2d3748; margin-bottom: 1rem;">
+                                <strong>Impact Économique Total :</strong> 25 milliards FCFA d'injection dans l'économie nationale, 
+                                création de 15 000 emplois directs et 45 000 emplois indirects.
+                            </p>
+                            <p style="font-size: 1.2rem; line-height: 1.8; color: #2d3748;">
+                                <strong>ROI National :</strong> Retour sur investissement de 285% sur 10 ans avec autofinancement 
+                                complet à partir de la 3ème année d'exploitation.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Analyse SWOT Experte -->
+                    <div class="detail-section">
+                        <h4>🎯 Analyse SWOT Stratégique Approfondie</h4>
+                        <div class="swot-analysis">
+                            <div class="swot-card strengths">
+                                <h5 style="color: #38a169; font-size: 1.3rem; margin-bottom: 1rem;">💪 FORCES STRATÉGIQUES</h5>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>✓ Culture communautaire sénégalaise forte</li>
+                                    <li>✓ Infrastructure de base existante</li>
+                                    <li>✓ Support institutionnel gouvernemental</li>
+                                    <li>✓ Jeunesse entrepreneuriale dynamique</li>
+                                    <li>✓ Potentiel touristique sous-exploité</li>
+                                    <li>✓ Stabilité politique et juridique</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="swot-card weaknesses">
+                                <h5 style="color: #e53e3e; font-size: 1.3rem; margin-bottom: 1rem;">⚠️ FAIBLESSES À CORRIGER</h5>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>✗ Financement initial important requis</li>
+                                    <li>✗ Compétences techniques à développer</li>
+                                    <li>✗ Habitudes citoyennes à changer</li>
+                                    <li>✗ Coordination inter-municipale complexe</li>
+                                    <li>✗ Maintenance continue exigeante</li>
+                                    <li>✗ Résistance au changement potentielle</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="swot-card opportunities">
+                                <h5 style="color: #3182ce; font-size: 1.3rem; margin-bottom: 1rem;">🚀 OPPORTUNITÉS MAJEURES</h5>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>↗ Urbanisation accélérée du pays</li>
+                                    <li>↗ Demande croissante d'espaces sociaux</li>
+                                    <li>↗ Financement international disponible</li>
+                                    <li>↗ Technologies vertes accessibles</li>
+                                    <li>↗ Partenariats public-privé favorables</li>
+                                    <li>↗ Exportation du modèle en Afrique</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="swot-card threats">
+                                <h5 style="color: #ed8936; font-size: 1.3rem; margin-bottom: 1rem;">⚡ MENACES À ANTICIPER</h5>
+                                <ul style="list-style: none; padding: 0;">
+                                    <li>△ Instabilité économique régionale</li>
+                                    <li>△ Concurrence d'autres priorités</li>
+                                    <li>△ Changements politiques locaux</li>
+                                    <li>△ Vandalisme et dégradations</li>
+                                    <li>△ Évolution des habitudes sociales</li>
+                                    <li>△ Défis climatiques et environnementaux</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Modèle Économique Expert -->
+                    <div class="detail-section">
+                        <h4>💼 Modèle Économique Expert - Business Plan Intégral</h4>
+                        <div class="detail-grid">
+                            <div class="detail-card">
+                                <h4>💰 Structure Financière Optimisée</h4>
+                                <ul>
+                                    <li>Investissement initial moyen : 85M FCFA par site</li>
+                                    <li>Financement mixte : 40% public, 35% privé, 25% international</li>
+                                    <li>ROI site individuel : 22% par an en moyenne</li>
+                                    <li>Rentabilité opérationnelle : 8-12 mois selon localisation</li>
+                                    <li>Autofinancement complet : 18 mois maximum</li>
+                                    <li>Marge nette stabilisée : 28-35% après 3 ans</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>📊 Flux de Revenus Diversifiés</h4>
+                                <ul>
+                                    <li>Cafétéria et restauration : 45% du CA total</li>
+                                    <li>Location espaces événementiels : 25%</li>
+                                    <li>Boutiques et artisanat local : 20%</li>
+                                    <li>Services connexes (parkings, wifi) : 10%</li>
+                                    <li>Chiffre d'affaires moyen/site : 180M FCFA/an</li>
+                                    <li>Croissance annuelle projetée : 12-15%</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🎯 Segmentation Marché Précise</h4>
+                                <ul>
+                                    <li>Familles urbaines (revenus moyens) : 40% des usagers</li>
+                                    <li>Jeunes actifs et étudiants : 30%</li>
+                                    <li>Professionnels en pause déjeuner : 20%</li>
+                                    <li>Touristes et visiteurs occasionnels : 10%</li>
+                                    <li>Fréquentation cible : 300-800 personnes/jour</li>
+                                    <li>Panier moyen : 1 200 FCFA par visite</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>⚖️ Optimisation des Coûts Opérationnels</h4>
+                                <ul>
+                                    <li>Masse salariale et charges sociales : 35%</li>
+                                    <li>Approvisionnement et marchandises : 25%</li>
+                                    <li>Maintenance, utilities et sécurité : 15%</li>
+                                    <li>Marketing et programmation culturelle : 10%</li>
+                                    <li>Provisions et réserves de croissance : 15%</li>
+                                    <li>Coût moyen de fonctionnement : 130M FCFA/an</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analyse des Risques Experte -->
+                    <div class="detail-section">
+                        <h4>⚠️ Matrice des Risques et Stratégies de Mitigation</h4>
+                        <div class="risk-matrix">
+                            <div class="risk-item risk-low">
+                                <h5 style="color: #38a169; margin-bottom: 0.5rem;">🟢 RISQUES FAIBLES</h5>
+                                <p><strong>Technologiques</strong></p>
+                                <small>Mitigation : Veille technologique continue et partenariats techniques</small>
+                            </div>
+                            
+                            <div class="risk-item risk-medium">
+                                <h5 style="color: #ed8936; margin-bottom: 0.5rem;">🟡 RISQUES MODÉRÉS</h5>
+                                <p><strong>Concurrence & Marché</strong></p>
+                                <small>Mitigation : Différenciation forte et fidélisation client</small>
+                            </div>
+                            
+                            <div class="risk-item risk-high">
+                                <h5 style="color: #e53e3e; margin-bottom: 0.5rem;">🔴 RISQUES ÉLEVÉS</h5>
+                                <p><strong>Financement Initial</strong></p>
+                                <small>Mitigation : Diversification des sources et phasage progressif</small>
+                            </div>
+                            
+                            <div class="risk-item risk-low">
+                                <h5 style="color: #38a169; margin-bottom: 0.5rem;">🟢 RISQUES FAIBLES</h5>
+                                <p><strong>Réglementaires</strong></p>
+                                <small>Mitigation : Conformité préventive et relations institutionnelles</small>
+                            </div>
+                            
+                            <div class="risk-item risk-medium">
+                                <h5 style="color: #ed8936; margin-bottom: 0.5rem;">🟡 RISQUES MODÉRÉS</h5>
+                                <p><strong>Opérationnels</strong></p>
+                                <small>Mitigation : Formation intensive et procédures standardisées</small>
+                            </div>
+                            
+                            <div class="risk-item risk-high">
+                                <h5 style="color: #e53e3e; margin-bottom: 0.5rem;">🔴 RISQUES ÉLEVÉS</h5>
+                                <p><strong>Adoption Citoyenne</strong></p>
+                                <small>Mitigation : Communication massive et implication communautaire</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Planning Stratégique Expert -->
+                    <div class="detail-section">
+                        <h4>📅 Roadmap Stratégique Décennale 2025-2035</h4>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-icon">1</div>
+                                <div class="timeline-content">
+                                    <h5 style="color: #4a7c59; margin-bottom: 1rem;">PHASE 1 : LANCEMENT PILOTE (2025-2026)</h5>
+                                    <p><strong>Objectif :</strong> Validation du modèle avec 3 sites de démonstration</p>
+                                    <ul style="margin-top: 1rem;">
+                                        <li>Site pilote Dakar Plateau (Place de l'Indépendance)</li>
+                                        <li>Site pilote Thiès Centre (Place Léopold Senghor)</li>
+                                        <li>Site pilote Saint-Louis (Place Faidherbe)</li>
+                                        <li>Formation de 150 professionnels certifiés</li>
+                                        <li>Validation complète du business model</li>
+                                        <li>Ajustements opérationnels et optimisations</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-icon">2</div>
+                                <div class="timeline-content">
+                                    <h5 style="color: #4a7c59; margin-bottom: 1rem;">PHASE 2 : EXTENSION RÉGIONALE (2027-2029)</h5>
+                                    <p><strong>Objectif :</strong> Déploiement dans les 14 capitales régionales</p>
+                                    <ul style="margin-top: 1rem;">
+                                        <li>50 nouveaux sites dans les grandes villes</li>
+                                        <li>Adaptation aux spécificités régionales</li>
+                                        <li>Création de 3 500 emplois directs</li>
+                                        <li>Partenariats régionaux consolidés</li>
+                                        <li>Formation de 1 200 gestionnaires locaux</li>
+                                        <li>Système de gestion centralisé national</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-icon">3</div>
+                                <div class="timeline-content">
+                                    <h5 style="color: #4a7c59; margin-bottom: 1rem;">PHASE 3 : DÉPLOIEMENT NATIONAL (2030-2032)</h5>
+                                    <p><strong>Objectif :</strong> Couverture complète du territoire national</p>
+                                    <ul style="margin-top: 1rem;">
+                                        <li>147 sites supplémentaires toutes zones</li>
+                                        <li>Intégration zones rurales et périurbaines</li>
+                                        <li>Réseau national intégré opérationnel</li>
+                                        <li>Standards d'excellence généralisés</li>
+                                        <li>Plateforme technologique unifiée</li>
+                                        <li>Formation continue de 5 000 professionnels</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-icon">4</div>
+                                <div class="timeline-content">
+                                    <h5 style="color: #4a7c59; margin-bottom: 1rem;">PHASE 4 : EXCELLENCE ET EXPANSION (2033-2035)</h5>
+                                    <p><strong>Objectif :</strong> Modèle de référence africaine et mondiale</p>
+                                    <ul style="margin-top: 1rem;">
+                                        <li>200 sites en excellence opérationnelle</li>
+                                        <li>Autofinancement complet du réseau</li>
+                                        <li>Exportation du modèle vers 5 pays africains</li>
+                                        <li>Reconnaissance internationale UNESCO</li>
+                                        <li>Innovation continue et R&D permanente</li>
+                                        <li>Formation de formateurs continentaux</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- KPIs et Métriques Expert -->
+                    <div class="detail-section">
+                        <h4>📊 Tableau de Bord KPIs - Métriques de Performance Expert</h4>
+                        <div class="detail-grid">
+                            <div class="detail-card">
+                                <h4>💹 Indicateurs Économiques Stratégiques</h4>
+                                <ul>
+                                    <li>Chiffre d'affaires consolidé mensuel par région</li>
+                                    <li>Taux de rentabilité opérationnelle par site</li>
+                                    <li>Coût d'acquisition client et taux de fidélisation</li>
+                                    <li>Impact économique local mesuré trimestriellement</li>
+                                    <li>Retour sur investissement public-privé</li>
+                                    <li>Création d'emplois effectifs vs projections</li>
+                                    <li>Contribution au PIB régional et national</li>
+                                    <li>Multiplicateur économique territorial</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>👥 Métriques d'Impact Social Avancées</h4>
+                                <ul>
+                                    <li>Fréquentation quotidienne segmentée par profil</li>
+                                    <li>Indice de satisfaction client NPS mensuel</li>
+                                    <li>Taux de participation aux événements culturels</li>
+                                    <li>Réduction mesurée de l'insécurité urbaine</li>
+                                    <li>Indicateur de cohésion sociale communautaire</li>
+                                    <li>Taux d'engagement des jeunes et femmes</li>
+                                    <li>Impact sur les liens intergénérationnels</li>
+                                    <li>Évolution de l'image territoriale perçue</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🌱 Indicateurs Environnementaux Précis</h4>
+                                <ul>
+                                    <li>Pourcentage de réduction des déchets urbains</li>
+                                    <li>Taux de recyclage effectif par site</li>
+                                    <li>Consommation énergétique et empreinte carbone</li>
+                                    <li>Biodiversité urbaine : nombre d'espèces</li>
+                                    <li>Qualité de l'air améliorée (particules fines)</li>
+                                    <li>Sensibilisation écologique : quiz réussis</li>
+                                    <li>Adoption de pratiques durables par la population</li>
+                                    <li>Certification environnementale obtenue</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🏛️ Métriques Institutionnelles et Gouvernance</h4>
+                                <ul>
+                                    <li>Niveau d'appropriation par les collectivités</li>
+                                    <li>Taux de réplication dans autres communes</li>
+                                    <li>Évolution des politiques publiques urbaines</li>
+                                    <li>Reconnaissance et prix internationaux</li>
+                                    <li>Durabilité institutionnelle et pérennité</li>
+                                    <li>Transparence financière et gouvernance</li>
+                                    <li>Participation citoyenne aux décisions</li>
+                                    <li>Exportation du modèle vers autres pays</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Spécifications Techniques Expertes -->
+                    <div class="detail-section">
+                        <h4>🏗️ Cahier des Charges Techniques Expert</h4>
+                        <div class="detail-grid">
+                            <div class="detail-card">
+                                <h4>🌳 Aménagement Paysager Premium</h4>
+                                <ul>
+                                    <li>Surface optimale : 1000-2500m² par site urbain</li>
+                                    <li>Zonage fonctionnel : 8 espaces thématiques distincts</li>
+                                    <li>Mobilier certifié ISO anti-vandalisme grade 3</li>
+                                    <li>Éclairage LED solaire autonome 72h minimum</li>
+                                    <li>Système irrigation goutte-à-goutte intelligent</li>
+                                    <li>Végétation endémique résistante certification ANSD</li>
+                                    <li>Revêtements écologiques perméables</li>
+                                    <li>Signalétique trilingue interactive digitale</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🏢 Infrastructure Cafétéria Professionnelle</h4>
+                                <ul>
+                                    <li>Espace de service climatisé : 60-80m²</li>
+                                    <li>Terrasse couverte modulaire : 120-200m²</li>
+                                    <li>Cuisine certifiée HACCP niveau supérieur</li>
+                                    <li>Chambre froide et stockage sec sécurisé</li>
+                                    <li>Sanitaires accessibles PMR normes internationales</li>
+                                    <li>Bureau de gestion avec coffre-fort numérique</li>
+                                    <li>Réserve technique et local maintenance</li>
+                                    <li>Système de ventilation et extraction</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🔌 Écosystème Technologique Intégré</h4>
+                                <ul>
+                                    <li>WiFi gratuit fibre 100 Mbps symétrique</li>
+                                    <li>Système audiovisuel événementiel HD</li>
+                                    <li>Éclairage d'ambiance RGB programmable IoT</li>
+                                    <li>Bornes recharge solaires USB-C haute vitesse</li>
+                                    <li>Surveillance vidéo 4K avec IA comportementale</li>
+                                    <li>Application mobile dédiée géolocalisée</li>
+                                    <li>Capteurs environnementaux temps réel</li>
+                                    <li>Système de paiement mobile intégré</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>♻️ Système Environnemental Avancé</h4>
+                                <ul>
+                                    <li>Tri sélectif intelligent 7 flux connecté</li>
+                                    <li>Compostage automatisé avec biodigesteur</li>
+                                    <li>Récupération et traitement eau de pluie</li>
+                                    <li>Produits 100% biodégradables certifiés</li>
+                                    <li>Panneaux sensibilisation holographiques</li>
+                                    <li>Jardins pédagogiques interactifs QR codes</li>
+                                    <li>Station météorologique locale connectée</li>
+                                    <li>Bilan carbone en temps réel affiché</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analyse de Faisabilité Régionale -->
+                    <div class="detail-section">
+                        <h4>🗺️ Étude de Faisabilité Régionale Détaillée</h4>
+                        <div class="detail-grid">
+                            <div class="detail-card">
+                                <h4>🏙️ Région de Dakar - Priorité Absolue</h4>
+                                <ul>
+                                    <li>Population cible : 3.7M habitants urbains</li>
+                                    <li>Revenu moyen : 125 000 FCFA/mois</li>
+                                    <li>Sites prioritaires : 25 places publiques identifiées</li>
+                                    <li>Investissement total : 2.1 milliards FCFA</li>
+                                    <li>ROI projeté : 28% (densité urbaine maximale)</li>
+                                    <li>Emplois créés : 875 directs + 2 625 indirects</li>
+                                    <li>Partenaires clés : Ville de Dakar, secteur privé</li>
+                                    <li>Timeline : Démarrage immédiat possible</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🌾 Régions Rurales - Adaptation Stratégique</h4>
+                                <ul>
+                                    <li>Population cible : 6.2M habitants ruraux</li>
+                                    <li>Revenu moyen : 45 000 FCFA/mois</li>
+                                    <li>Sites adaptés : 120 centres communautaires</li>
+                                    <li>Investissement réduit : 4.8 milliards FCFA</li>
+                                    <li>ROI ajusté : 18% (impact social prioritaire)</li>
+                                    <li>Emplois créés : 1 800 directs + 7 200 indirects</li>
+                                    <li>Partenaires : Collectivités, coopératives</li>
+                                    <li>Timeline : Phase 2 après validation urbaine</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🏖️ Zones Touristiques - Vitrines Nationales</h4>
+                                <ul>
+                                    <li>Visiteurs annuels : 1.8M touristes</li>
+                                    <li>Dépense moyenne : 85 000 FCFA/séjour</li>
+                                    <li>Sites premium : 15 zones touristiques</li>
+                                    <li>Investissement premium : 1.9 milliards FCFA</li>
+                                    <li>ROI exceptionnel : 35% (clientèle internationale)</li>
+                                    <li>Emplois spécialisés : 525 directs qualifiés</li>
+                                    <li>Partenaires : SAPCO, opérateurs touristiques</li>
+                                    <li>Timeline : Développement parallèle prioritaire</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🎓 Espaces Éducatifs - Formation Citoyenne</h4>
+                                <ul>
+                                    <li>Étudiants concernés : 850 000 dans le supérieur</li>
+                                    <li>Budget éducation nationale : intégration</li>
+                                    <li>Campus universitaires : 40 sites identifiés</li>
+                                    <li>Investissement éducatif : 1.6 milliards FCFA</li>
+                                    <li>Impact formation : 100% étudiants sensibilisés</li>
+                                    <li>Emplois étudiants : 1 200 postes temps partiel</li>
+                                    <li>Partenaires : Universités, Ministère Éducation</li>
+                                    <li>Timeline : Intégration progressive sur 5 ans</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Stratégie de Partenariat Expert -->
+                    <div class="detail-section">
+                        <h4>🤝 Architecture de Partenariat Stratégique Multi-Niveaux</h4>
+                        <div class="detail-grid">
+                            <div class="detail-card">
+                                <h4>🏛️ Partenaires Institutionnels Majeurs</h4>
+                                <ul>
+                                    <li>Présidence de la République (patronage officiel)</li>
+                                    <li>Ministère de l'Urbanisme (coordination nationale)</li>
+                                    <li>Ministère de l'Économie (financement public)</li>
+                                    <li>14 Conseils Régionaux (mise en œuvre locale)</li>
+                                    <li>557 Collectivités territoriales (opérationnalisation)</li>
+                                    <li>BCEAO (financement bancaire privilégié)</li>
+                                    <li>BNDE (prêts bonifiés long terme)</li>
+                                    <li>Assemblée Nationale (cadre législatif)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>💼 Consortium Privé Stratégique</h4>
+                                <ul>
+                                    <li>Groupe CCBM (BTP et infrastructure)</li>
+                                    <li>Kirène (boissons et distribution nationale)</li>
+                                    <li>Patisen (mobilier urbain et équipements)</li>
+                                    <li>SGBS/UBA (services financiers intégrés)</li>
+                                    <li>Orange Sénégal (connectivité et paiement mobile)</li>
+                                    <li>Sonatel (infrastructure télécoms)</li>
+                                    <li>Total Sénégal (solutions énergétiques)</li>
+                                    <li>Coopératives agricoles (approvisionnement local)</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🌍 Partenaires Internationaux de Premier Plan</h4>
+                                <ul>
+                                    <li>Banque Africaine de Développement (BAD)</li>
+                                    <li>Banque Mondiale (financement développement)</li>
+                                    <li>Union Européenne (Coopération EU-Sénégal)</li>
+                                    <li>Agence Française de Développement (AFD)</li>
+                                    <li>Coopération Allemande (GIZ)</li>
+                                    <li>Fondation Bill & Melinda Gates</li>
+                                    <li>Programme des Nations Unies (PNUD)</li>
+                                    <li>Expertise technique française et canadienne</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="detail-card">
+                                <h4>🎨 Écosystème Culturel et Social</h4>
+                                <ul>
+                                    <li>Association des Maires du Sénégal</li>
+                                    <li>Confédération Nationale des Employeurs</li>
+                                    <li>Chambre de Commerce Nationale</li>
+                                    <li>Union Nationale des Artisans</li>
+                                    <li>Collectif des Associations Culturelles</li>
+                                    <li>Réseau des Médias Sénégalais</li>
+                                    <li>Influenceurs et leaders d'opinion</li>
+                                    <li>Diaspora sénégalaise internationale</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analyse Concurrentielle Experte -->
+                    <div class="detail-section">
+                        <h4>🔍 Benchmarking International et Avantage Concurrentiel</h4>
+                        <div style="background: white; padding: 2rem; border-radius: 15px; margin: 2rem 0;">
+                            <h5 style="color: #2d3748; margin-bottom: 1.5rem;">Comparaison avec les Meilleurs Modèles Mondiaux</h5>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                                <div style="border: 2px solid #e2e8f0; padding: 1.5rem; border-radius: 10px;">
+                                    <h6 style="color: #4a7c59; margin-bottom: 1rem;">🇧🇷 Modèle Brésilien (Curitiba)</h6>
+                                    <p style="font-size: 0.9rem; line-height: 1.5;">
+                                        <strong>Forces :</strong> Innovation environnementale, transport intégré<br>
+                                        <strong>Faiblesses :</strong> Dépendance municipale, coût élevé<br>
+                                        <strong>Notre avantage :</strong> Autofinancement et adaptation africaine
+                                    </p>
+                                </div>
+                                <div style="border: 2px solid #e2e8f0; padding: 1.5rem; border-radius: 10px;">
+                                    <h6 style="color: #4a7c59; margin-bottom: 1rem;">🇺🇸 Modèle New-Yorkais (Bryant Park)</h6>
+                                    <p style="font-size: 0.9rem; line-height: 1.5;">
+                                        <strong>Forces :</strong> Gestion privée efficace, programmation riche<br>
+                                        <strong>Faiblesses :</strong> Coût prohibitif, non reproductible<br>
+                                        <strong>Notre avantage :</strong> Adaptation aux revenus locaux
+                                    </p>
+                                </div>
+                                <div style="border: 2px solid #e2e8f0; padding: 1.5rem; border-radius: 10px;">
+                                    <h6 style="color: #4a7c59; margin-bottom: 1rem;">🇫🇷 Modèle Français (Parcs urbains)</h6>
+                                    <p style="font-size: 0.9rem; line-height: 1.5;">
+                                        <strong>Forces :</strong> Excellence paysagère, maintenance de qualité<br>
+                                        <strong>Faiblesses :</strong> Pas d'activité économique, coût public élevé<br>
+                                        <strong>Notre avantage :</strong> Modèle économique intégré viable
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Conclusion et Recommandations Expert -->
+                    <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, #f0fff4, #e8f5e8); border-radius: 20px; border: 3px solid #4a7c59;">
+                        <h4 style="color: #1a202c; margin-bottom: 2rem; font-size: 2rem; font-weight: 900;">🎯 RECOMMANDATIONS STRATÉGIQUES FINALES</h4>
+                        
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin: 2rem 0;">
+                            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">🚀</div>
+                                <h5 style="color: #2d3748; margin-bottom: 1rem;">LANCEMENT IMMÉDIAT</h5>
+                                <p style="font-size: 1rem; line-height: 1.6;">
+                                    Démarrage des 3 sites pilotes dans les 6 mois avec 
+                                    financement sécurisé de 255M FCFA
+                                </p>
+                            </div>
+                            
+                            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">🤝</div>
+                                <h5 style="color: #2d3748; margin-bottom: 1rem;">PARTENARIATS CLÉS</h5>
+                                <p style="font-size: 1rem; line-height: 1.6;">
+                                    Signature immédiate avec 5 partenaires stratégiques 
+                                    majeurs identifiés
+                                </p>
+                            </div>
+                            
+                            <div style="background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+                                <div style="font-size: 3rem; margin-bottom: 1rem;">📊</div>
+                                <h5 style="color: #2d3748; margin-bottom: 1rem;">MONITORING EXPERT</h5>
+                                <p style="font-size: 1rem; line-height: 1.6;">
+                                    Mise en place du tableau de bord KPIs 
+                                    avec reporting mensuel automatisé
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 2rem; padding: 2rem; background: rgba(74, 124, 89, 0.1); border-radius: 15px;">
+                            <h5 style="color: #1a202c; margin-bottom: 1rem; font-size: 1.3rem;">📞 CONTACT DIRECTION NATIONALE DU PROJET</h5>
+                            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin-top: 1.5rem;">
+                                <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📧</div>
+                                    <strong>Direction Technique</strong><br>
+                                    <span style="color: #4a7c59;">expert.projet@senegal.gov.sn</span>
+                                </div>
+                                <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">📱</div>
+                                    <strong>Cellule de Coordination</strong><br>
+                                    <span style="color: #4a7c59;">+221 XX XXX XX XX</span>
+                                </div>
+                                <div style="background: white; padding: 1.5rem; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏢</div>
+                                    <strong>Siège National</strong><br>
+                                    <span style="color: #4a7c59;">Building Administratif, Dakar</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-top: 3rem; padding: 2rem; background: rgba(74, 124, 89, 0.05); border-radius: 15px; border: 2px solid #4a7c59;">
+                            <p style="color: #1a202c; font-weight: 800; font-size: 1.2rem; margin-bottom: 1rem;">
+                                🇸🇳 TRANSFORMATION NATIONALE SÉNÉGAL 2030
+                            </p>
+                            <p style="color: #2d3748; font-size: 1rem; line-height: 1.6;">
+                                Ce projet révolutionnaire transformera définitivement le paysage urbain sénégalais, 
+                                créera 15 000 emplois durables et positionnera le Sénégal comme leader africain 
+                                de l'innovation sociale et environnementale.
+                            </p>
+                            <p style="color: #4a7c59; font-weight: 700; margin-top: 1rem;">
+                                "Ensemble, construisons les espaces publics du Sénégal de demain"
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <h3>🇸🇳 Révolution Nationale des Places Publiques</h3>
+            <p style="margin-bottom: 2rem; font-size: 1.2rem; line-height: 1.6;">
+                Ensemble, transformons chaque place publique du Sénégal en espace de vie, 
+                de partage, de prospérité et de fierté nationale pour tous les Sénégalais
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin: 3rem 0;">
+                <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🌳</div>
+                    <strong>Environnement</strong><br>
+                    <small>Espaces verts durables</small>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">👥</div>
+                    <strong>Social</strong><br>
+                    <small>Cohésion communautaire</small>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">💼</div>
+                    <strong>Économique</strong><br>
+                    <small>Création d'emplois</small>
+                </div>
+                <div style="padding: 1rem; background: rgba(255,255,255,0.1); border-radius: 10px;">
+                    <div style="font-size: 2rem; margin-bottom: 0.5rem;">🏛️</div>
+                    <strong>Culturel</strong><br>
+                    <small>Patrimoine vivant</small>
+                </div>
+            </div>
+            <p style="font-size: 0.9rem; opacity: 0.8; line-height: 1.5;">
+                © 2025 - Initiative Nationale de Développement Urbain Durable - République du Sénégal<br>
+                <strong>"Revitaliser l'espace public pour renforcer la nation"</strong><br>
+                Projet développé avec l'excellence technique et l'innovation sociale
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Access Control with Enhanced Security
+        function checkAccess() {
+            const code = document.getElementById('accessCode').value;
+            const correctCode = 'EXPERT2025SENEGAL';
+            
+            const errorMsg = document.getElementById('errorMessage');
+            const successMsg = document.getElementById('successMessage');
+            const buttonText = document.getElementById('buttonText');
+            const loadingSpinner = document.getElementById('loadingSpinner');
+            
+            // Show loading with enhanced animation
+            buttonText.classList.add('hidden');
+            loadingSpinner.classList.remove('hidden');
+            
+            setTimeout(() => {
+                if (code === correctCode) {
+                    errorMsg.classList.add('hidden');
+                    successMsg.classList.remove('hidden');
+                    
+                    setTimeout(() => {
+                        document.getElementById('accessContainer').style.transform = 'scale(0.8)';
+                        document.getElementById('accessContainer').style.opacity = '0';
+                        
+                        setTimeout(() => {
+                            document.getElementById('accessContainer').style.display = 'none';
+                            document.getElementById('protectedContent').classList.remove('hidden');
+                            document.getElementById('protectedContent').scrollIntoView({ 
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
+                        }, 800);
+                    }, 2500);
+                } else {
+                    successMsg.classList.add('hidden');
+                    errorMsg.classList.remove('hidden');
+                    document.getElementById('accessCode').value = '';
+                    document.getElementById('accessCode').style.borderColor = '#e53e3e';
+                    
+                    // Reset button
+                    buttonText.classList.remove('hidden');
+                    loadingSpinner.classList.add('hidden');
+                    
+                    setTimeout(() => {
+                        errorMsg.classList.add('hidden');
+                        document.getElementById('accessCode').style.borderColor = '#e2e8f0';
+                    }, 6000);
+                }
+            }, 2000);
+        }
+
+        // Enter key support
+        document.getElementById('accessCode').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAccess();
+            }
+        });
+
+        // Enhanced header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollY = window.scrollY;
+            
+            if (scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling with easing
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced animated counters with easing
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const easeOutCubic = t => 1 - Math.pow(1 - t, 3);
+            
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easedProgress = easeOutCubic(progress);
+                
+                const current = Math.floor(easedProgress * (end - start) + start);
+                element.innerText = current.toLocaleString();
+                
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // Enhanced scroll animations with intersection observer
+        const observerOptions = {
+            threshold: 0.15,
+            rootMargin: '0px 0px -80px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animated');
+                    
+                    // Animate counters when stats come into view
+                    if (entry.target.classList.contains('stat-card')) {
+                        const counter = entry.target.querySelector('.stat-number');
+                        const target = parseInt(counter.getAttribute('data-target'));
+                        if (target) {
+                            animateCounter(counter, 0, target, 2500);
+                        }
+                    }
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Advanced parallax effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero');
+            const rate = scrolled * -0.4;
+            
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${rate}px)`;
+            }
+            
+            // Parallax for geometric shapes
+            document.querySelectorAll('.shape').forEach((shape, index) => {
+                const speed = 0.5 + (index * 0.1);
+                shape.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Dynamic floating elements creation
+        function createFloatingElement() {
+            const icons = ['🌳', '☕', '🏛️', '🤝', '🇸🇳', '♻️', '🎭', '💼'];
+            const element = document.createElement('div');
+            element.className = 'floating-element';
+            element.innerHTML = icons[Math.floor(Math.random() * icons.length)];
+            element.style.left = Math.random() * 100 + '%';
+            element.style.animationDuration = (20 + Math.random() * 15) + 's';
+            element.style.animationDelay = Math.random() * 5 + 's';
+            
+            const container = document.querySelector('.floating-elements');
+            if (container) {
+                container.appendChild(element);
+                
+                setTimeout(() => {
+                    if (element.parentNode) {
+                        element.remove();
+                    }
+                }, 40000);
+            }
+        }
+
+        // Create floating elements periodically
+        setInterval(createFloatingElement, 12000);
+
+        // Enhanced form validation with real-time feedback
+        document.getElementById('accessCode').addEventListener('input', function() {
+            const value = this.value;
+            
+            if (value.length === 0) {
+                this.style.borderColor = '#e2e8f0';
+            } else if (value.length < 8) {
+                this.style.borderColor = '#ed8936';
+            } else if (value.length < 12) {
+                this.style.borderColor = '#3182ce';
+            } else {
+                this.style.borderColor = '#38a169';
+            }
+        });
+
+        // Progressive enhancement for older browsers
+        if (!window.IntersectionObserver) {
+            document.querySelectorAll('.animate-on-scroll').forEach(el => {
+                el.classList.add('animated');
+            });
+        }
+
+        // Initialize on page load
+        window.addEventListener('load', () => {
+            // Add loaded class for animations
+            document.body.classList.add('loaded');
+            
+            // Create initial floating elements
+            setTimeout(() => {
+                for (let i = 0; i < 4; i++) {
+                    setTimeout(createFloatingElement, i * 2000);
+                }
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
